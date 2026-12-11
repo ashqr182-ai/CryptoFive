@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CryptoFive cipher lab</title>
-<meta name="claude:search" content="An interactive cipher lab for five classical and public-key ciphers: Playfair, Beaufort, Multi Rail Fence, Hill 3x3 and RSA with digital signatures. Type a key and a message, then encrypt, decrypt, sign or verify, and watch the key grid, zigzag rails, matrices and RSA numbers update. Opens on an About project page with objectives and a cipher overview; a sidebar lists the ciphers and the five team members. Cyberpunk design: dark background with drifting neon light, frosted glass panels, cyan and magenta accents and subtle motion. Each cipher has one-click examples and a short how-it-works explanation.">
+<meta name="claude:search" content="An interactive cipher lab for five classical and public-key ciphers: Playfair, Variant Beaufort, Multi Rail Fence, Hill 3x3 and RSA with digital signatures. Type a key and a message, then encrypt, decrypt, sign or verify, and watch the key grid, zigzag rails, matrices and RSA numbers update. Opens on an About project page with objectives and a cipher overview; a sidebar lists the ciphers and the five team members. Cyberpunk design: dark background with drifting neon light, frosted glass panels, cyan and magenta accents and subtle motion. Each cipher has one-click examples and a short how-it-works explanation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -52,13 +52,13 @@ nav .sep{height:1px;background:var(--line);margin:6px 12px}
 <aside>
   <div class="brand">
     <h1>CryptoFive</h1>
-    <p>Cipher lab. Same logic as the project's Python programs, every step shown.</p>
+    <p>Information Security group project: encryption, decryption and digital signatures with five ciphers.</p>
   </div>
   <nav aria-label="Ciphers">
     <a href="#about">About project<span class="who">Start here</span></a>
     <span class="sep" aria-hidden="true"></span>
     <a href="#playfair">Playfair<span class="who">Hurmat Fatima</span></a>
-    <a href="#beaufort">Beaufort<span class="who">Zainab Shehzadi</span></a>
+    <a href="#beaufort">Variant Beaufort<span class="who">Zainab Shehzadi</span></a>
     <a href="#railfence">Multi Rail Fence<span class="who">Tooba Tariq</span></a>
     <a href="#hill">Hill 3×3<span class="who">Asma Abbas</span></a>
     <a href="#rsa">RSA signatures<span class="who">Ayesha Qaiser</span></a>
@@ -85,7 +85,8 @@ nav .sep{height:1px;background:var(--line);margin:6px 12px}
 .theory{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
 .theory h4{margin:0;font-size:14px;font-weight:600;color:var(--ac);letter-spacing:.02em}
 .theory ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.55;display:grid;gap:4px}
-.theory .fx{font:500 14px/1.6 "JetBrains Mono",ui-monospace,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ac2);overflow-wrap:anywhere}
+.theory .fx{font:500 14px/1.7 "JetBrains Mono",ui-monospace,monospace;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ac2);display:grid;overflow-x:auto}
+.theory .fx span{white-space:nowrap}
 .theory .note{margin:0;font-size:13px;color:var(--mut)}
 .by{margin:-8px 0 0;font-size:14px;color:var(--ac2)}
 .by span{color:var(--mut);font-family:"JetBrains Mono",monospace;font-size:13px}
@@ -172,7 +173,7 @@ button.go:hover{background:#1d4ed8}
           <thead><tr><th>Cipher</th><th>Type</th><th>Key idea</th><th>Member</th><th></th></tr></thead>
           <tbody>
             <tr><td><b>Standard Playfair</b></td><td class="tp">Digraph substitution</td><td>Encrypts letter pairs using a 5×5 key square</td><td class="who2">Hurmat Fatima</td><td><a href="#playfair">Try it →</a></td></tr>
-            <tr><td><b>Beaufort</b></td><td class="tp">Polyalphabetic substitution</td><td>C = (K − P) mod 26; the same step encrypts and decrypts</td><td class="who2">Zainab Shehzadi</td><td><a href="#beaufort">Try it →</a></td></tr>
+            <tr><td><b>Variant Beaufort</b></td><td class="tp">Polyalphabetic substitution</td><td>C = (P − K) mod 26; decrypt with P = (C + K) mod 26</td><td class="who2">Zainab Shehzadi</td><td><a href="#beaufort">Try it →</a></td></tr>
             <tr><td><b>Multi Rail Fence</b></td><td class="tp">Transposition</td><td>Zigzag across rails, repeated with several keys</td><td class="who2">Tooba Tariq</td><td><a href="#railfence">Try it →</a></td></tr>
             <tr><td><b>Hill 3×3</b></td><td class="tp">Matrix (polygraphic) substitution</td><td>Blocks of 3 letters multiplied by a key matrix mod 26</td><td class="who2">Asma Abbas</td><td><a href="#hill">Try it →</a></td></tr>
             <tr><td><b>RSA</b></td><td class="tp">Public-key (asymmetric)</td><td>Keys from two primes; encrypt, decrypt, sign and verify</td><td class="who2">Ayesha Qaiser</td><td><a href="#rsa">Try it →</a></td></tr>
@@ -210,7 +211,7 @@ button.go:hover{background:#1d4ed8}
       <label for="pfText">Text<textarea id="pfText">Hide the gold in the tree stump</textarea></label>
       <div class="row"><button class="go" type="button" data-act="E">Encrypt</button><button type="button" data-act="D">Decrypt</button></div>
       <p class="err" id="pfErr"></p>
-      <div class="theory"><h4>How it works</h4><ol><li>Build a 5×5 square: key letters first (no repeats), then the rest of the alphabet. I and J share a cell.</li><li>Split the text into pairs. Put X between double letters and at the end if the length is odd.</li><li>Same row: take the letter to the right. Same column: take the letter below. Otherwise: swap columns (rectangle).</li><li>To decrypt, go left and up instead; rectangles work the same way.</li></ol><div class="fx">Pair (a, b) → square[row a][col b], square[row b][col a]</div><p class="note">Decrypted text keeps the filler X letters; remove them by reading.</p></div>
+      <div class="theory"><h4>How it works</h4><ol><li>Build a 5×5 square: key letters first (no repeats), then the rest of the alphabet. I and J share a cell.</li><li>Split the text into pairs. Put X between double letters and at the end if the length is odd.</li><li>Same row: take the letter to the right. Same column: take the letter below. Otherwise: swap columns (rectangle).</li><li>To decrypt, go left and up instead; rectangles work the same way.</li></ol><div class="fx"><span>Pair (a, b) → square[row a][col b], square[row b][col a]</span></div><p class="note">Decrypted text keeps the filler X letters; remove them by reading.</p></div>
     </form>
     <div class="view">
       <h3>Key square</h3>
@@ -244,29 +245,44 @@ button.go:hover{background:#1d4ed8}
 <section class="panel" id="p-beaufort">
   <div class="grid">
     <form class="ctl" id="bfForm">
-      <h2>Beaufort</h2>
+      <h2>Variant Beaufort</h2>
       <p class="by">By Zainab Shehzadi · <span>25021598-190</span></p>
-      <span class="f">C = (K − P) mod 26. The same operation encrypts and decrypts.</span>
+      <span class="f">C = (P − K) mod 26 to encrypt, P = (C + K) mod 26 to decrypt.</span>
       <div class="presets">Examples: <button type="button" data-preset="bf1">KEY / Hello, World!</button><button type="button" data-preset="bf2">Fortification</button></div>
       <label for="bfKey">Key (letters)<input id="bfKey" value="KEY" autocomplete="off"></label>
       <label for="bfText">Text<textarea id="bfText">Hello, World!</textarea></label>
       <div class="row"><button class="go" type="button" data-act="E">Encrypt</button><button type="button" data-act="D">Decrypt</button></div>
       <p class="err" id="bfErr"></p>
-      <div class="theory"><h4>How it works</h4><ol><li>Turn letters into numbers: A = 0 … Z = 25.</li><li>Repeat the key so each letter of the message has a key letter (spaces and punctuation are skipped).</li><li>Subtract the message letter from the key letter, mod 26.</li><li>Decryption is the same operation, so one function does both (reciprocal cipher).</li></ol><div class="fx">C = (K − P) mod 26 &nbsp;&nbsp; P = (K − C) mod 26</div><p class="note">Upper and lower case are kept; the key is not case-sensitive.</p></div>
+      <div class="theory"><h4>How it works</h4><ol><li>Turn letters into numbers: A = 0 … Z = 25.</li><li>Repeat the key so each letter of the message has a key letter (spaces and punctuation are skipped).</li><li>Encrypt: subtract the key letter from the message letter, mod 26.</li><li>Decrypt: add the key letter back, mod 26. Unlike the standard Beaufort, the two steps are different (variant Beaufort = Vigenère with encrypt and decrypt swapped).</li></ol><div class="fx"><span>C = (P − K) mod 26</span><span>P = (C + K) mod 26</span></div><p class="note">Upper and lower case are kept; the key is not case-sensitive.</p></div>
     </form>
     <div class="view">
       <h3>Letter by letter</h3>
       <style>
-        .cols{display:flex;gap:4px;padding-bottom:6px}
-        .cols div{flex:none;display:grid;gap:3px;text-align:center;font:500 16px "JetBrains Mono",monospace}
-        .cols span{display:block;width:38px;padding:7px 0;border-radius:6px}
-        .cols .p{background:var(--soft)}.cols .k{color:var(--mut)}.cols .c{background:var(--ac);color:#fff}
-        .cols .lab span{background:none;width:auto;padding:7px 6px 7px 0;text-align:left;font:500 13px Inter,sans-serif;color:var(--mut)}
+        .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:500 clamp(16px,2vw,19px) "JetBrains Mono",monospace;color:var(--ac2);white-space:nowrap}
+        .fbar .md{font:600 12px Inter,sans-serif;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:var(--acSoft);color:var(--ac);border:1px solid rgba(0,240,255,.45)}
+        .bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+        .bc{display:grid;gap:3px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:7px 5px;background:rgba(255,255,255,.04)}
+        .bc .l{font:500 18px "JetBrains Mono",monospace;line-height:1.2}
+        .bc .l small{display:block;font:400 11px "JetBrains Mono",monospace;color:var(--mut)}
+        .bc .k{color:var(--ac2)}
+        .bc .eq{font:500 11px/1.35 "JetBrains Mono",monospace;color:var(--mut);white-space:nowrap;border-top:1px dashed var(--line);padding-top:4px;min-height:34px}
+        .bc .eq em{display:block;font-style:normal;color:var(--ink)}
+        .bc .r{font:600 19px "JetBrains Mono",monospace;color:#07060f;background:var(--ac);border-radius:6px;padding:3px 0;box-shadow:0 0 10px rgba(0,240,255,.4)}
+        .blegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+        .blegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;font-style:normal}
+        .cmp{border:1px solid rgba(255,43,214,.4);background:var(--mgSoft);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+        .cmp b{font-size:13px;font-weight:500;color:var(--mut)}
+        .cmp .row2{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font:500 16px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+        .cmp .row2 span:nth-child(odd){font:500 13px Inter,sans-serif;color:var(--mut);align-self:center}
+        .cmp p{margin:0;font-size:13.5px;color:var(--mut)}
       </style>
-      <div class="scroll"><div class="cols" id="bfCols"></div></div>
-      <p class="small">Each column: input letter, key letter, and (K − input) mod 26 with A = 0 … Z = 25.</p>
+      <div class="fbar" id="bfFx"></div>
+      <div class="blegend"><span><i style="background:rgba(255,255,255,.25)"></i>input letter (value)</span><span><i style="background:var(--ac2)"></i>key letter (value)</span><span><i style="background:var(--ac)"></i>result</span></div>
+      <div class="bcards" id="bfCols"></div>
+      <p class="small" id="bfMore"></p>
       <div class="out"><b>Result</b><div class="big" id="bfOut"></div></div>
       <div class="row"><button type="button" data-copy="bfOut">Copy result</button></div>
+      <div class="cmp" id="bfCmp"></div>
     </div>
   </div>
 </section>
@@ -283,7 +299,7 @@ button.go:hover{background:#1d4ed8}
       <label for="rfText">Text<textarea id="rfText">WE ARE DISCOVERED FLEE AT ONCE</textarea></label>
       <div class="row"><button class="go" type="button" data-act="E">Encrypt</button><button type="button" data-act="D">Decrypt</button></div>
       <p class="err" id="rfErr"></p>
-      <div class="theory"><h4>How it works</h4><ol><li>Write the message in a zigzag across k rails (rows), going down and up.</li><li>Read the rails row by row to get the cipher text.</li><li>Multi Rail Fence repeats this once for each key, in order.</li><li>Decryption undoes the keys in reverse order: mark the zigzag, fill each rail, read the zigzag.</li></ol><div class="fx">Zigzag period = 2 × (k − 1) characters</div><p class="note">Every key must be 2 or more. Spaces count as characters and show as ·.</p></div>
+      <div class="theory"><h4>How it works</h4><ol><li>Write the message in a zigzag across k rails (rows), going down and up.</li><li>Read the rails row by row to get the cipher text.</li><li>Multi Rail Fence repeats this once for each key, in order.</li><li>Decryption undoes the keys in reverse order: mark the zigzag, fill each rail, read the zigzag.</li></ol><div class="fx"><span>Zigzag period = 2 × (k − 1) characters</span></div><p class="note">Every key must be 2 or more. Spaces count as characters and show as ·.</p></div>
     </form>
     <div class="view">
       <h3>Zigzag of each round</h3>
@@ -314,7 +330,7 @@ button.go:hover{background:#1d4ed8}
       <label for="hlText">Text (letters A–Z)<input id="hlText" value="ACT" autocomplete="off"></label>
       <div class="row"><button class="go" type="button" data-act="E">Encrypt</button><button type="button" data-act="D">Decrypt</button></div>
       <p class="err" id="hlErr"></p>
-      <div class="theory"><h4>How it works</h4><ol><li>Turn the 9-letter key into a 3×3 matrix K (A = 0 … Z = 25).</li><li>Split the text into blocks of 3 letters (pad with X) and turn each into a column vector P.</li><li>Multiply: C = K × P, mod 26.</li><li>To decrypt, multiply by the inverse key K⁻¹ = det⁻¹ × adj(K), mod 26.</li></ol><div class="fx">C = K·P mod 26 &nbsp;&nbsp; P = K⁻¹·C mod 26</div><p class="note">The key only works if gcd(det K, 26) = 1; otherwise it has no inverse.</p></div>
+      <div class="theory"><h4>How it works</h4><ol><li>Turn the 9-letter key into a 3×3 matrix K (A = 0 … Z = 25).</li><li>Split the text into blocks of 3 letters (pad with X) and turn each into a column vector P.</li><li>Multiply: C = K × P, mod 26.</li><li>To decrypt, multiply by the inverse key K⁻¹ = det⁻¹ × adj(K), mod 26.</li></ol><div class="fx"><span>C = K·P mod 26</span><span>P = K⁻¹·C mod 26</span></div><p class="note">The key only works if gcd(det K, 26) = 1; otherwise it has no inverse.</p></div>
     </form>
     <div class="view">
       <h3>Matrices</h3>
@@ -351,7 +367,7 @@ button.go:hover{background:#1d4ed8}
       <label for="rsS">Signature S (to verify)<input id="rsS" value="" inputmode="numeric" autocomplete="off"></label>
       <button type="button" data-act="ver">Verify signature</button>
       <p class="err" id="rsErr"></p>
-      <div class="theory"><h4>How it works</h4><ol><li>Pick two primes p and q. Compute n = p × q and φ(n) = (p − 1)(q − 1).</li><li>Choose the smallest e with gcd(e, φ(n)) = 1. Public key = (e, n).</li><li>Find d with (e × d) mod φ(n) = 1, by trial as in the Python code. Private key = (d, n).</li><li>Encrypt with the public key, decrypt with the private key. Sign with the private key, verify with the public key.</li></ol><div class="fx">C = Mᵉ mod n &nbsp; M = Cᵈ mod n &nbsp; S = Mᵈ mod n &nbsp; valid if Sᵉ mod n = M</div><p class="note">Works because e × d ≡ 1 (mod φ(n)), so (Mᵉ)ᵈ ≡ M (mod n).</p></div>
+      <div class="theory"><h4>How it works</h4><ol><li>Pick two primes p and q. Compute n = p × q and φ(n) = (p − 1)(q − 1).</li><li>Choose the smallest e with gcd(e, φ(n)) = 1. Public key = (e, n).</li><li>Find d with (e × d) mod φ(n) = 1, by trial as in the Python code. Private key = (d, n).</li><li>Encrypt with the public key, decrypt with the private key. Sign with the private key, verify with the public key.</li></ol><div class="fx"><span>C = Mᵉ mod n</span><span>M = Cᵈ mod n</span><span>S = Mᵈ mod n</span><span>valid if Sᵉ mod n = M</span></div><p class="note">Works because e × d ≡ 1 (mod φ(n)), so (Mᵉ)ᵈ ≡ M (mod n).</p></div>
     </form>
     <div class="view">
       <h3>Keys and working</h3>
@@ -360,8 +376,12 @@ button.go:hover{background:#1d4ed8}
         @media(max-width:420px){.keys{grid-template-columns:minmax(0,1fr)}}
         .keys div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
         .keys b{display:block;font-size:13px;font-weight:500;color:var(--mut)}
-        .keys span{font:500 clamp(18px,2.4vw,24px) "JetBrains Mono",monospace;overflow-wrap:anywhere}
+        .keys span{display:block;font:500 clamp(17px,2vw,22px)/1.35 "JetBrains Mono",monospace;white-space:nowrap}
+        .keys div{overflow-x:auto}
+        .keys .pub,.keys .pri{grid-column:1/-1}
         .keys .pub{background:var(--acSoft);border-color:#c7d7fe}.keys .pri{background:var(--soft)}
+        .nw{white-space:nowrap}
+        #rsWork{overflow-x:auto}
         .verdict{font-weight:700;font-size:22px}.ok{color:#15803d}.bad{color:#b91c1c}
       </style>
       <div class="keys" id="rsKeys"></div>
@@ -389,7 +409,7 @@ button.go:hover{background:#1d4ed8}
   <p class="small">InfoSec project. Each member built one cipher; open a card to try it.</p>
   <div class="team">
     <a class="card" href="#playfair"><span class="av">HF</span><b>Hurmat Fatima</b><span class="roll">25021598-142</span><span class="ci">Standard Playfair →</span></a>
-    <a class="card" href="#beaufort"><span class="av">ZS</span><b>Zainab Shehzadi</b><span class="roll">25021598-190</span><span class="ci">Beaufort →</span></a>
+    <a class="card" href="#beaufort"><span class="av">ZS</span><b>Zainab Shehzadi</b><span class="roll">25021598-190</span><span class="ci">Variant Beaufort →</span></a>
     <a class="card" href="#railfence"><span class="av">TT</span><b>Tooba Tariq</b><span class="roll">25021598-163</span><span class="ci">Multi Rail Fence →</span></a>
     <a class="card" href="#hill"><span class="av">AA</span><b>Asma Abbas</b><span class="roll">25021598-092</span><span class="ci">Hill 3×3 →</span></a>
     <a class="card" href="#rsa"><span class="av">AQ</span><b>Ayesha Qaiser</b><span class="roll">25021598-053</span><span class="ci">RSA digital signatures →</span></a>
@@ -552,29 +572,54 @@ function playfair(mode){
 }
 $("pfForm").addEventListener("click", ev => { const b = ev.target.closest("[data-act]"); if (b) playfair(b.dataset.act); });
 
-/* ---------- BEAUFORT (same logic as Beaufort_Cipher.py) ---------- */
-function beaufort(msg, key){
+/* ---------- VARIANT BEAUFORT (same logic as Beaufort_Cipher.py) ---------- */
+/* sign = -1 encrypts: C = (P - K) mod 26; sign = +1 decrypts: P = (C + K) mod 26 */
+function beaufort(msg, key, sign){
   const k = [...key].filter(c => /[a-z]/i.test(c)).map(c => c.toUpperCase());
   const steps = []; let j = 0, out = "";
   for (const ch of msg){
     if (/[a-z]/i.test(ch)){
       const base = ch === ch.toUpperCase() ? 65 : 97;
       const kv = k[j % k.length].charCodeAt(0) - 65, x = ch.charCodeAt(0) - base;
-      const c = String.fromCharCode(mod(kv - x, 26) + base);
-      steps.push([ch, k[j % k.length], c]); out += c; j++;
+      const c = String.fromCharCode(mod(x + sign * kv, 26) + base);
+      steps.push({ch, kl: k[j % k.length], c, x, kv, raw: x + sign * kv}); out += c; j++;
     } else out += ch;
   }
   return {out, steps};
+}
+/* standard Beaufort, only for the comparison box: C = (K - P) mod 26 */
+function standardBeaufort(msg, key){
+  const k = [...key].filter(c => /[a-z]/i.test(c)).map(c => c.toUpperCase()); let j = 0, out = "";
+  for (const ch of msg){
+    if (/[a-z]/i.test(ch)){ const base = ch === ch.toUpperCase() ? 65 : 97; out += String.fromCharCode(mod(k[j++ % k.length].charCodeAt(0) - 65 - (ch.charCodeAt(0) - base), 26) + base); }
+    else out += ch;
+  }
+  return out;
 }
 function beaufortRun(mode){
   const key = $("bfKey").value, text = $("bfText").value;
   $("bfErr").textContent = "";
   if (!/[a-z]/i.test(key)) return $("bfErr").textContent = "Key must contain at least one letter A–Z.";
   if (!text.trim()) return $("bfErr").textContent = "Text cannot be empty.";
-  const {out, steps} = beaufort(text, key);
-  $("bfCols").innerHTML = `<div class="lab"><span>${mode==="E"?"Plain":"Cipher"}</span><span>Key</span><span>${mode==="E"?"Cipher":"Plain"}</span></div>` +
-    steps.map(s => `<div><span class="p">${esc(s[0])}</span><span class="k">${s[1]}</span><span class="c">${esc(s[2])}</span></div>`).join("");
+  const enc = mode === "E";
+  const {out, steps} = beaufort(text, key, enc ? -1 : 1);
+  $("bfFx").innerHTML = `<span class="md">${enc ? "ENCRYPT" : "DECRYPT"}</span>${enc ? "C = (P − K) mod 26" : "P = (C + K) mod 26"}`;
+  const MAX = 48, shown = steps.slice(0, MAX), op = enc ? "−" : "+";
+  $("bfCols").innerHTML = shown.map(t => `<div class="bc">
+      <span class="l">${esc(t.ch)}<small>${t.x}</small></span>
+      <span class="l k">${t.kl}<small>${t.kv}</small></span>
+      <span class="eq">${t.x}${op}${t.kv}=${String(t.raw).replace("-","−")}<em>${t.raw < 0 || t.raw > 25 ? "mod 26 → " + mod(t.raw, 26) : "&nbsp;"}</em></span>
+      <span class="r">${esc(t.c)}</span></div>`).join("");
+  $("bfMore").textContent = steps.length > MAX ? `Showing the first ${MAX} of ${steps.length} letters; the result below covers the whole message.` : "Spaces and punctuation are copied as they are and do not use up key letters.";
   $("bfOut").textContent = out;
+  if (enc){
+    const std = standardBeaufort(text, key);
+    $("bfCmp").innerHTML = `<b>Variant vs standard Beaufort, same key and text</b>
+      <div class="row2"><span>Variant (P − K)</span><span>${esc(out)}</span><span>Standard (K − P)</span><span>${esc(std)}</span></div>
+      <p>Each variant letter is the mirror of the standard one: value = 26 − standard value. They only match where the value is 0 (A) or 13 (N).</p>`;
+  } else {
+    $("bfCmp").innerHTML = `<b>Why decryption is different</b><p>The variant subtracts the key to encrypt, so it must add the key back to decrypt. The standard Beaufort uses one formula, (K − X) mod 26, for both directions.</p>`;
+  }
 }
 $("bfForm").addEventListener("click", ev => { const b = ev.target.closest("[data-act]"); if (b) beaufortRun(b.dataset.act); });
 
@@ -688,7 +733,7 @@ let rsa = null;
 function rsErr(t){ $("rsErr").textContent = t; }
 function rsKeysView(){
   $("rsKeys").innerHTML = rsa ? `<div><b>n = p × q</b><span>${rsa.n}</span></div><div><b>φ(n)</b><span>${rsa.phi}</span></div>
-    <div class="pub"><b>Public key (e, n)</b><span>(${rsa.e}, ${rsa.n})</span></div><div class="pri"><b>Private key (d, n)</b><span>(${rsa.d}, ${rsa.n})</span></div>` : "";
+    <div class="pub"><b>Public key (e, n)</b><span>e = ${rsa.e}</span><span>n = ${rsa.n}</span></div><div class="pri"><b>Private key (d, n)</b><span>d = ${rsa.d}</span><span>n = ${rsa.n}</span></div>` : "";
 }
 function readInt(id, label){
   const s = $(id).value.trim();
@@ -720,7 +765,8 @@ function rsAct(act){
   const M = readInt("rsM","M"); if (M===null) return;
   const {n, e, d} = rsa, N = BigInt(n);
   if (M >= n) return rsErr(`M must be less than n (${n}).`);
-  const show = (work, out) => { $("rsWork").innerHTML = work.map(esc).join("<br>"); $("rsOut").innerHTML = out; };
+  const eqLines = w => { const p = w.split(" = "); return p.length < 3 ? `<span class="nw">${esc(w)}</span>` : [p[0] + " = " + p[1], ...p.slice(2).map(x => "= " + x)].map(x => `<span class="nw">${esc(x)}</span>`).join("<br>"); };
+  const show = (work, out) => { $("rsWork").innerHTML = work.map(eqLines).join("<br>"); $("rsOut").innerHTML = out; };
   if (act === "enc"){ const C = power(BigInt(M), BigInt(e), N); show([`C = M^e mod n = ${M}^${e} mod ${n} = ${C}`], esc(`Encrypted: ${C}`)); }
   if (act === "dec"){ const P = power(BigInt(M), BigInt(d), N); show([`M = C^d mod n = ${M}^${d} mod ${n} = ${P}`], esc(`Decrypted: ${P}`)); }
   if (act === "sign"){ const S = power(BigInt(M), BigInt(d), N); $("rsS").value = S; show([`S = M^d mod n = ${M}^${d} mod ${n} = ${S}`], esc(`Signature: ${S}`)); }

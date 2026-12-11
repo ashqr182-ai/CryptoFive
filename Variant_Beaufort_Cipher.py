@@ -1,8 +1,9 @@
-# Beaufort Cipher (menu driven, user input)
+# Variant Beaufort Cipher (menu driven, user input)
 #
-# Formula:  C = (K - P) mod 26   (encryption)
-#           P = (K - C) mod 26   (decryption)
-# Both use the SAME operation, so one function encrypts and decrypts.
+# Formula:  C = (P - K) mod 26   (encryption)
+#           P = (C + K) mod 26   (decryption)
+# Unlike the standard Beaufort, encryption and decryption use different
+# formulas (variant Beaufort = Vigenere with encrypt and decrypt swapped).
 # Uppercase and lowercase are both supported; the key is case-insensitive.
 # Non-letters (spaces, digits, punctuation) are kept as they are.
 
@@ -15,8 +16,9 @@ def generate_key(msg, key):
     return [key[i % len(key)] for i in range(letters)]
 
 
-# Beaufort operation: result = (K - X) mod 26 for every letter X
-def beaufort(msg, key):
+# Shift every letter X by its key letter K: (X + sign * K) mod 26
+# sign = -1 for encryption, +1 for decryption
+def shift(msg, key, sign):
     result = []
     key = generate_key(msg, key)
     j = 0                                   # position in the key
@@ -25,21 +27,21 @@ def beaufort(msg, key):
             base = ord('A') if char.isupper() else ord('a')
             k = ord(key[j]) - ord('A')      # key letter value (A=0 ... Z=25)
             x = ord(char) - base            # message letter value
-            result.append(chr((k - x) % 26 + base))
+            result.append(chr((x + sign * k) % 26 + base))
             j += 1
         else:
             result.append(char)
     return "".join(result)
 
 
-# Encrypt plaintext: C = (K - P) mod 26
+# Encrypt plaintext: C = (P - K) mod 26
 def encrypt_beaufort(plaintext, key):
-    return beaufort(plaintext, key)
+    return shift(plaintext, key, -1)
 
 
-# Decrypt ciphertext: P = (K - C) mod 26
+# Decrypt ciphertext: P = (C + K) mod 26
 def decrypt_beaufort(ciphertext, key):
-    return beaufort(ciphertext, key)
+    return shift(ciphertext, key, +1)
 
 
 # Ask for text until the user enters something that is not blank
@@ -66,7 +68,7 @@ if __name__ == "__main__":
 
     try:
         while True:
-            print("\n========== BEAUFORT CIPHER ==========")
+            print("\n========== VARIANT BEAUFORT CIPHER ==========")
             print(f"Current key: {key if key else '(not set)'}")
             print("1. Set Key")
             print("2. Encrypt Message")
