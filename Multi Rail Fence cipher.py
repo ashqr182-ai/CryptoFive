@@ -1,5 +1,5 @@
 # Python3 program: Multi Rail Fence Cipher
-# Flow: enter keys -> enter text -> choose encrypt/decrypt -> run
+# Menu repeats until the user chooses Exit
 
 # function to encrypt a message using ONE rail fence round
 def encryptRailFence(text, key):
@@ -104,34 +104,53 @@ def decryptMultiRailFence(cipher, keys):
     return cipher
 
 
-# Driver code
-if __name__ == "__main__":
-    print("=== Multi Rail Fence Cipher ===")
-
-    # step 1: the user enters the keys
+# read the keys from the user (keeps asking until valid)
+def readKeys():
     while True:
         raw = input("Enter the keys (rails) separated by commas, e.g. 2,3,4: ")
         try:
             keys = [int(k.strip()) for k in raw.split(",")]
             if all(k >= 2 for k in keys):
-                break
+                return keys
             print("Every key must be 2 or more.")
         except ValueError:
             print("Use only numbers separated by commas.")
 
-    # step 2: the user enters the text
-    text = input("Enter the text: ")
 
-    # step 3: choose what to run
-    mode = ""
-    while mode not in ("e", "d"):
-        mode = input("Encrypt or Decrypt? (e/d): ").strip().lower()
+# Driver code
+if __name__ == "__main__":
+    print("=== Multi Rail Fence Cipher ===")
 
-    # step 4: run
-    print()
-    if mode == "e":
-        result = encryptMultiRailFence(text, keys)
-        print("\nCipher text:", repr(result))
-    else:
-        result = decryptMultiRailFence(text, keys)
-        print("\nPlain text :", repr(result))
+    # the loop runs until the user chooses Exit
+    while True:
+        print("\nMenu:")
+        print("  e - Encrypt")
+        print("  d - Decrypt")
+        print("  x - Exit")
+        mode = input("Choose (e/d/x): ").strip().lower()
+
+        if mode == "x":
+            print("Goodbye!")
+            break
+
+        elif mode == "e" or mode == "d":
+            # step 1: keys
+            keys = readKeys()
+
+            # step 2: text
+            text = input("Enter the text: ")
+            if text == "":
+                print("Text cannot be empty.")
+                continue
+
+            # step 3: run
+            print()
+            if mode == "e":
+                result = encryptMultiRailFence(text, keys)
+                print("\nCipher text:", repr(result))
+            else:
+                result = decryptMultiRailFence(text, keys)
+                print("\nPlain text :", repr(result))
+
+        else:
+            print("Invalid choice. Enter e, d or x.")
