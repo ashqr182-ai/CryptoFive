@@ -49,6 +49,14 @@ def encrypt(m, e, n):
 def decrypt(c, d, n):
     return power(c, d, n)
 
+# Sign message using private key (d, n)
+def sign(m, d, n):
+    return power(m, d, n)
+
+# Verify signature using public key (e, n)
+def verify(m, s, e, n):
+    return power(s, e, n) == m
+
 # Main execution
 if __name__ == "__main__":
 
@@ -60,8 +68,10 @@ if __name__ == "__main__":
         print("2. Encrypt Message")
         print("3. Decrypt Message")
         print("4. Show Keys")
-        print("5. Exit")
-        choice = input("Enter your choice (1-5): ")
+        print("5. Sign Message")
+        print("6. Verify Signature")
+        print("7. Exit")
+        choice = input("Enter your choice (1-7): ")
 
         if choice == "1":
             # Take primes from user
@@ -106,8 +116,35 @@ if __name__ == "__main__":
                 print(f"Private Key (d, n): ({d}, {n})")
 
         elif choice == "5":
+            if n is None:
+                print("Generate keys first (option 1).")
+                continue
+
+            # Message from user (must be less than n)
+            M = int(input(f"Enter message to sign (number less than {n}): "))
+
+            # Sign the message
+            S = sign(M, d, n)
+            print(f"Digital Signature: {S}")
+
+        elif choice == "6":
+            if n is None:
+                print("Generate keys first (option 1).")
+                continue
+
+            # Message and signature from user
+            M = int(input("Enter message: "))
+            S = int(input("Enter signature: "))
+
+            # Verify the signature
+            if verify(M, S, e, n):
+                print("Signature is VALID")
+            else:
+                print("Signature is INVALID")
+
+        elif choice == "7":
             print("Exiting program.")
             break
 
         else:
-            print("Invalid choice. Please enter 1 to 5.")
+            print("Invalid choice. Please enter 1 to 7.")
